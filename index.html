@@ -1,0 +1,414 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#e8417a;--purple:#8b52a1;--green:#4fa84f;--blue:#4a7fc1;
+  --bold-bg:#f0eaf8;--bold-acc:#8b52a1;--bold-dark:#4a1e6e;--bold-fill:#b08ed4;--bold-text:#5e2e8a;
+  --soft-bg:#fde8f0;--soft-acc:#e8417a;--soft-dark:#8a1a40;--soft-fill:#f090b0;--soft-text:#b02858;
+  --creative-bg:#e6f4e6;--creative-acc:#4fa84f;--creative-dark:#1a5a1a;--creative-fill:#80c880;--creative-text:#2a7a2a;
+  --minimal-bg:#e8eef8;--minimal-acc:#4a7fc1;--minimal-dark:#1a3a70;--minimal-fill:#80a8e0;--minimal-text:#2a508a;
+  --cream:#f7f3ee;--charcoal:#1a1a1a;--muted:#888078;--border:rgba(0,0,0,0.08);
+  --c-acc:#1a1a1a;--c-bg:#f7f3ee;--c-text:#1a1a1a;
+}
+.w{font-family:'DM Sans',sans-serif;max-width:580px;margin:0 auto;padding:1.5rem 0}
+.screen{display:none}.screen.active{display:block}
+
+/* ── INTRO ── */
+.intro-card{
+  background:#f2ece3;
+  border-radius:24px;overflow:hidden;position:relative;
+  border:0.5px solid rgba(0,0,0,0.06);
+}
+.intro-top{padding:3rem 2.5rem 2.5rem;position:relative;z-index:1}
+.logo-area{margin-bottom:2.5rem}
+.mosa-wordmark{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:600;letter-spacing:0.04em;
+  color:#1a1a1a;line-height:1;display:block;
+}
+.mosa-wordmark span{display:inline-block;width:10px}
+.mosa-dot{
+  display:inline-block;width:10px;height:10px;border-radius:50%;
+  margin-bottom:3px;margin-right:1px;vertical-align:middle;
+}
+.brand-tagline{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.32);margin-top:10px}
+.intro-divider{width:32px;height:1.5px;background:rgba(0,0,0,0.15);margin:2rem 0}
+.intro-headline{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;color:#1a1a1a;line-height:1.38;margin-bottom:0.6rem}
+.intro-copy{font-size:12px;color:rgba(0,0,0,0.46);line-height:1.82;margin-bottom:1.75rem}
+.mood-chips-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2rem}
+.mchip{font-size:10px;font-weight:500;padding:5px 14px;border-radius:99px;letter-spacing:0.05em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.mc-bold{background:rgba(139,82,161,0.12);color:#8b52a1}
+.mc-soft{background:rgba(232,65,122,0.12);color:#e8417a}
+.mc-creative{background:rgba(79,168,79,0.12);color:#3a883a}
+.mc-minimal{background:rgba(74,127,193,0.12);color:#4a7fc1}
+.btn-start{width:100%;padding:15px;background:#1a1a1a;color:#f7f3ee;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-start:hover{opacity:0.85;transform:translateY(-1px)}
+
+/* ── QUIZ ── */
+.quiz-card{border-radius:24px;overflow:hidden;transition:background 0.6s ease;background:var(--c-bg);border:0.5px solid var(--border)}
+.quiz-header{padding:1.5rem 1.75rem 0}
+.prog-track{display:flex;gap:3px;margin-bottom:1.25rem}
+.ps{flex:1;height:3px;border-radius:2px;background:rgba(0,0,0,0.08);transition:background 0.4s}
+.ps.done{background:var(--c-acc);opacity:1}
+.ps.cur{background:var(--c-acc);opacity:0.3}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.q-num{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.q-cat-pill{font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,0.05);color:var(--muted);display:flex;align-items:center;gap:5px;transition:all 0.5s}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:var(--charcoal);line-height:1.45;padding:0 1.75rem 1.5rem}
+.opts-wrap{padding:0 1.75rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:1.1rem 1rem 1rem;cursor:pointer;text-align:left;transition:all 0.2s;position:relative;overflow:hidden}
+.opt-glow{position:absolute;inset:0;opacity:0;transition:opacity 0.3s;border-radius:16px}
+.opt:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+.opt.sel{border-width:1.5px;transform:translateY(-2px)}
+.opt.sel .opt-glow{opacity:0.08}
+.opt.sel .opt-check{opacity:1;transform:scale(1)}
+.opt-check{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0.4);transition:all 0.25s cubic-bezier(.34,1.56,.64,1)}
+.opt-check i{font-size:11px;color:#fff}
+.opt-icon-wrap{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;transition:background 0.3s}
+.opt-icon-wrap i{font-size:18px}
+.opt-l{font-size:13px;font-weight:500;color:var(--charcoal);margin-bottom:3px;line-height:1.3}
+.opt-s{font-size:11px;color:var(--muted);line-height:1.5}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.75rem}
+.btn-bk{background:none;border:0.5px solid rgba(0,0,0,0.12);border-radius:10px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn-bk:hover{background:rgba(0,0,0,0.04)}
+.btn-nx{border:none;border-radius:10px;padding:10px 24px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;opacity:0.3;pointer-events:none;transition:all 0.25s;display:flex;align-items:center;gap:6px;background:var(--c-acc);color:#fff}
+.btn-nx.on{opacity:1;pointer-events:all}
+.btn-nx:hover{transform:translateY(-1px)}
+.mood-hint{text-align:center;padding:0.5rem 0 0.25rem;font-size:11px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;min-height:22px;transition:color 0.4s;display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* ── RESULT ── */
+.result-card{border-radius:24px;overflow:hidden;border:0.5px solid var(--border)}
+.res-hero{padding:2.5rem 2rem 2rem;transition:background 0.5s;position:relative}
+.res-eyebrow{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,0,0,0.32);margin-bottom:1rem}
+.res-manifesto{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;line-height:1.55;margin-bottom:1rem;opacity:0.58}
+.res-name{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:600;letter-spacing:-0.02em;line-height:1;margin-bottom:0.75rem;display:flex;align-items:center;gap:12px}
+.res-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:500;padding:5px 14px;border-radius:99px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.25rem;color:#fff}
+.res-desc{font-size:13px;line-height:1.85;color:rgba(0,0,0,0.62)}
+.res-body{background:var(--cream);padding:1.75rem 2rem}
+.sec-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:2rem}
+.kcard{background:#fff;border:0.5px solid rgba(0,0,0,0.07);border-radius:14px;padding:1rem 0.875rem;transition:transform 0.2s}
+.kcard:hover{transform:translateY(-2px)}
+.kcard-icon{font-size:20px;margin-bottom:6px}
+.kcard-cat{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.kcard-name{font-size:12px;font-weight:500;color:var(--charcoal);line-height:1.35}
+.bars-wrap{margin-bottom:1.75rem}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-mood-chip{font-size:10px;font-weight:500;width:72px;display:flex;align-items:center;gap:5px;color:var(--muted)}
+.bar-track{flex:1;height:6px;background:rgba(0,0,0,0.06);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 0.8s cubic-bezier(.4,0,.2,1)}
+.bar-pct{font-size:11px;color:var(--muted);width:32px;text-align:right}
+.share-row{background:#fff;border:0.5px solid rgba(0,0,0,0.07);border-radius:14px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.share-quote{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--muted);flex:1;line-height:1.5}
+.btn-copy{border:none;border-radius:8px;padding:8px 16px;font-size:11px;font-weight:500;letter-spacing:0.05em;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:5px;background:var(--charcoal);color:#fff;transition:opacity 0.2s}
+.btn-copy:hover{opacity:0.8}
+.btn-retake{width:100%;padding:13px;background:none;border:0.5px solid rgba(0,0,0,0.12);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-retake:hover{background:rgba(0,0,0,0.03)}
+
+.th-bold .res-hero{background:var(--bold-bg)}.th-bold .res-name{color:var(--bold-dark)}.th-bold .res-badge{background:var(--bold-acc)}.th-bold .res-manifesto{color:var(--bold-dark)}
+.th-soft .res-hero{background:var(--soft-bg)}.th-soft .res-name{color:var(--soft-dark)}.th-soft .res-badge{background:var(--soft-acc)}.th-soft .res-manifesto{color:var(--soft-dark)}
+.th-creative .res-hero{background:var(--creative-bg)}.th-creative .res-name{color:var(--creative-dark)}.th-creative .res-badge{background:var(--creative-acc)}.th-creative .res-manifesto{color:var(--creative-dark)}
+.th-minimal .res-hero{background:var(--minimal-bg)}.th-minimal .res-name{color:var(--minimal-dark)}.th-minimal .res-badge{background:var(--minimal-acc)}.th-minimal .res-manifesto{color:var(--minimal-dark)}
+</style>
+
+<div class="w" role="main">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">MOSA mood quiz</h2>
+
+<!-- ══ INTRO ══ -->
+<div class="screen active" id="s-intro">
+<div class="intro-card">
+  <div class="intro-top">
+    <div class="logo-area">
+      <span class="mosa-wordmark">MOSA</span>
+      <div class="brand-tagline">My own style, anywhere.</div>
+    </div>
+    <div class="intro-divider"></div>
+    <div class="intro-headline">Beauty starts with<br>who you actually are.</div>
+    <div class="intro-copy">Eight questions. No right answers. We'll match you to your mood and build your personalised kit from our modular pod range — no filters, just you.</div>
+    <div class="mood-chips-row">
+      <span class="mchip mc-bold"><i class="ti ti-bolt" aria-hidden="true"></i>Bold</span>
+      <span class="mchip mc-soft"><i class="ti ti-heart" aria-hidden="true"></i>Soft</span>
+      <span class="mchip mc-creative"><i class="ti ti-sparkles" aria-hidden="true"></i>Creative</span>
+      <span class="mchip mc-minimal"><i class="ti ti-leaf" aria-hidden="true"></i>Minimal</span>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">
+      <i class="ti ti-wand" aria-hidden="true"></i> Find my mood
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="screen" id="s-quiz">
+<div class="quiz-card" id="quiz-card">
+  <div class="quiz-header">
+    <div class="prog-track" id="prog"></div>
+    <div class="q-meta">
+      <span class="q-num" id="qnum"></span>
+      <span class="q-cat-pill" id="qcat"></span>
+    </div>
+  </div>
+  <div class="q-text" id="qtext"></div>
+  <div class="opts-wrap"><div class="opts" id="opts"></div></div>
+  <div class="mood-hint" id="mood-hint"><i class="ti ti-circle-dotted" aria-hidden="true"></i><span id="hint-text">Select an option to begin</span></div>
+  <div class="quiz-nav">
+    <button class="btn-bk" id="btn-bk" onclick="prev()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+    <button class="btn-nx" id="btn-nx" onclick="next()"><span id="nx-label">Continue</span> <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </div>
+</div>
+</div>
+
+<!-- ══ RESULT ══ -->
+<div class="screen" id="s-result">
+<div class="result-card" id="res-card">
+  <div class="res-hero" id="res-hero"></div>
+  <div class="res-body">
+    <div class="sec-label"><i class="ti ti-package" aria-hidden="true"></i> Your personalised kit</div>
+    <div class="kit-grid" id="kit-grid"></div>
+    <div class="sec-label"><i class="ti ti-chart-bar" aria-hidden="true"></i> Mood breakdown</div>
+    <div class="bars-wrap" id="bars"></div>
+    <div class="sec-label"><i class="ti ti-share" aria-hidden="true"></i> Share your mood</div>
+    <div class="share-row">
+      <div class="share-quote" id="share-q"></div>
+      <button class="btn-copy" id="btn-copy" onclick="copyShare()"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button>
+    </div>
+    <button class="btn-retake" onclick="restart()"><i class="ti ti-refresh" aria-hidden="true"></i> Retake quiz</button>
+  </div>
+</div>
+</div>
+</div>
+
+<script>
+const Qs=[
+  {cat:"Lifestyle",icon:"ti-home",text:"It's Saturday morning. What does your ideal day look like?",
+   opts:[
+    {l:"Content creation mode",s:"Filming looks, editing, posting — full creative flow",ic:"ti-camera",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"Slow and intentional",s:"Coffee, journalling, a long walk — nothing scheduled",ic:"ti-coffee",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}},
+    {l:"Out and visible",s:"Festival, market, event — I want to be seen",ic:"ti-confetti",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"Quiet at home",s:"Skincare, reading, making things — low-key",ic:"ti-heart",m:"soft",sc:{bold:0,creative:1,soft:2,minimal:1}}
+  ]},
+  {cat:"Motivation",icon:"ti-star",text:"Getting ready is a ritual. What are you doing it for?",
+   opts:[
+    {l:"To be seen.",s:"I want to make an impression — bold is the point",ic:"ti-eye",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"To feel good.",s:"It's for me, not an audience — comfort first",ic:"ti-heart",m:"soft",sc:{bold:0,creative:0,soft:2,minimal:1}},
+    {l:"To experiment.",s:"Beauty is play — something new every time",ic:"ti-palette",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"To feel like myself.",s:"Clear skin, clean look — effortlessly real",ic:"ti-leaf",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}}
+  ]},
+  {cat:"Signature product",icon:"ti-package",text:"One product. Non-negotiable. What is it?",
+   opts:[
+    {l:"Graphic liner",s:"A bold line changes the whole face",ic:"ti-pencil",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"SPF primer",s:"Protect and prepare — skin always first",ic:"ti-sun",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}},
+    {l:"Glitter pod",s:"Life's too short for boring",ic:"ti-sparkles",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"Tinted lip balm",s:"Hydrated, natural, always a little colour",ic:"ti-droplet",m:"soft",sc:{bold:0,creative:0,soft:2,minimal:1}}
+  ]},
+  {cat:"Self-expression",icon:"ti-user",text:"Be honest. Which one is you today?",
+   opts:[
+    {l:"Unapologetic",s:"I show up loud and own every bit of it",ic:"ti-bolt",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"Grounded",s:"Steady, real, no performance required",ic:"ti-leaf",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}},
+    {l:"Expressive",s:"I use everything as a canvas",ic:"ti-wand",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"Gentle",s:"Soft energy, warm presence, intentional",ic:"ti-heart",m:"soft",sc:{bold:0,creative:0,soft:2,minimal:1}}
+  ]},
+  {cat:"Go-to look",icon:"ti-eye",text:"Which look do you keep coming back to?",
+   opts:[
+    {l:"Dramatic eye",s:"Liner, shadow, lashes — eyes say everything",ic:"ti-eye",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"Glazed skin",s:"Dewy, luminous, barely-there",ic:"ti-droplet",m:"soft",sc:{bold:0,creative:0,soft:2,minimal:1}},
+    {l:"Statement detail",s:"One element that transforms everything",ic:"ti-star",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"Clean and clear",s:"Even skin, groomed brows — nothing extra",ic:"ti-circle",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}}
+  ]},
+  {cat:"Tonight matters",icon:"ti-confetti",text:"You have a big night out. How are you showing up?",
+   opts:[
+    {l:"Full send",s:"Rhinestones, liner, colour — maximum impact",ic:"ti-bolt",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"Elevated everyday",s:"My usual look, just more polished",ic:"ti-sun",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}},
+    {l:"Something new",s:"Never tried this — tonight is the moment",ic:"ti-sparkles",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"Effortless glow",s:"Skin and one product that does the work",ic:"ti-moon",m:"soft",sc:{bold:0,creative:0,soft:2,minimal:1}}
+  ]},
+  {cat:"What matters",icon:"ti-heart",text:"What do you actually want from a beauty product?",
+   opts:[
+    {l:"Pigment and payoff",s:"Colour that delivers — no fading",ic:"ti-palette",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"Skin benefit",s:"Every product should do something good",ic:"ti-leaf",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}},
+    {l:"Uniqueness",s:"Something special — limited and unexpected",ic:"ti-star",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"Clean simplicity",s:"Minimal, gentle — I know what's in it",ic:"ti-droplet",m:"soft",sc:{bold:0,creative:0,soft:2,minimal:1}}
+  ]},
+  {cat:"Building your kit",icon:"ti-package",text:"You're filling your MOSA pods. What goes in first?",
+   opts:[
+    {l:"Rhinestones + liner",s:"Face gems and bold colour — impact first",ic:"ti-pencil",m:"bold",sc:{bold:2,creative:1,soft:0,minimal:0}},
+    {l:"Mist + patches",s:"Hydration and skin recovery — care first",ic:"ti-droplet",m:"minimal",sc:{bold:0,creative:0,soft:1,minimal:2}},
+    {l:"Glitter + hair clips",s:"Transformative without committing",ic:"ti-sparkles",m:"creative",sc:{bold:1,creative:2,soft:0,minimal:0}},
+    {l:"Brow gel + SPF",s:"Essentials done perfectly — nothing more",ic:"ti-sun",m:"soft",sc:{bold:0,creative:0,soft:2,minimal:1}}
+  ]}
+];
+
+const MD={
+  bold:{name:"Bold",badge:"High impact",icon:"ti-bolt",
+    manifesto:"You were never meant to be background noise.",
+    desc:"You show up loud and make no apologies for it. Your kit is built for maximum impact — high contrast, strong lines, and pieces that communicate your energy before you even speak.",
+    acc:"#8b52a1",bg:"#f0eaf8",dark:"#4a1e6e",fill:"#b08ed4",theme:"th-bold",
+    kit:[
+      {ic:"ti-pencil",cat:"Colour + Finish",name:"Graphic Liner Pod"},
+      {ic:"ti-sparkles",cat:"Creative Expression",name:"Rhinestone Stickers"},
+      {ic:"ti-eye",cat:"Colour + Finish",name:"Neon Eyeshadow Pod"},
+      {ic:"ti-wand",cat:"Creative Expression",name:"Temporary Face Tattoos"},
+      {ic:"ti-star",cat:"Colour + Finish",name:"Shimmer Pod"},
+      {ic:"ti-droplet",cat:"Skin Function",name:"Setting Spray Pod"}
+    ]},
+  soft:{name:"Soft",badge:"Skin first",icon:"ti-heart",
+    manifesto:"There is power in knowing exactly who you are.",
+    desc:"Intentional, dewy, and completely yourself. Your kit is warmth-led and skin-first — every product earns its place, and the result is effortless confidence that needs no explanation.",
+    acc:"#e8417a",bg:"#fde8f0",dark:"#8a1a40",fill:"#f090b0",theme:"th-soft",
+    kit:[
+      {ic:"ti-droplet",cat:"Skin Function",name:"Face Mist"},
+      {ic:"ti-sun",cat:"Skin Function",name:"SPF Primer Pod"},
+      {ic:"ti-moon",cat:"Skin Function",name:"Under-Eye Patches"},
+      {ic:"ti-heart",cat:"Colour + Finish",name:"Tinted Lip Balm"},
+      {ic:"ti-droplet",cat:"Skin Function",name:"Moisturiser Pod"},
+      {ic:"ti-circle",cat:"Skin Function",name:"Pimple Patches"}
+    ]},
+  creative:{name:"Creative",badge:"Experimental",icon:"ti-sparkles",
+    manifesto:"You don't follow looks. You invent them.",
+    desc:"Beauty is your medium and your body is the canvas. Your kit is built for experimentation — bold textures, transformative pieces, and add-ons that shift the whole look in minutes.",
+    acc:"#4fa84f",bg:"#e6f4e6",dark:"#1a5a1a",fill:"#80c880",theme:"th-creative",
+    kit:[
+      {ic:"ti-sparkles",cat:"Creative Expression",name:"Glitter Pod"},
+      {ic:"ti-star",cat:"Colour + Finish",name:"Shimmer Pod"},
+      {ic:"ti-wand",cat:"Creative Expression",name:"Hair Extension Clip"},
+      {ic:"ti-heart",cat:"Creative Expression",name:"Mood-Tag Bracelet"},
+      {ic:"ti-pencil",cat:"Creative Expression",name:"Biodeg. Temp Tattoos"},
+      {ic:"ti-eye",cat:"Colour + Finish",name:"Bold Eyeshadow Pod"}
+    ]},
+  minimal:{name:"Minimal",badge:"Skin clarity",icon:"ti-leaf",
+    manifesto:"Clarity is its own kind of confidence.",
+    desc:"Your self-expression is precision, not volume. Your kit strips everything back to what actually works — clear skin, groomed and calm. Showing up as your clearest self is its own statement.",
+    acc:"#4a7fc1",bg:"#e8eef8",dark:"#1a3a70",fill:"#80a8e0",theme:"th-minimal",
+    kit:[
+      {ic:"ti-droplet",cat:"Skin Function",name:"Moisturiser Pod"},
+      {ic:"ti-circle",cat:"Skin Function",name:"Brow Gel"},
+      {ic:"ti-heart",cat:"Skin Function",name:"Pimple Patches"},
+      {ic:"ti-sun",cat:"Skin Function",name:"Setting Spray Pod"},
+      {ic:"ti-leaf",cat:"Skin Function",name:"SPF Primer Pod"},
+      {ic:"ti-eye",cat:"Colour + Finish",name:"Concealer Pod"}
+    ]}
+};
+
+const mOrd=["bold","soft","creative","minimal"];
+const mColors={
+  bold:{acc:"#8b52a1",bg:"#f0eaf8",text:"#4a1e6e"},
+  soft:{acc:"#e8417a",bg:"#fde8f0",text:"#8a1a40"},
+  creative:{acc:"#4fa84f",bg:"#e6f4e6",text:"#1a5a1a"},
+  minimal:{acc:"#4a7fc1",bg:"#e8eef8",text:"#1a3a70"}
+};
+const mLabels={bold:"Leaning Bold",soft:"Leaning Soft",creative:"Leaning Creative",minimal:"Leaning Minimal"};
+let cur=0,ans=[],sc={bold:0,soft:0,creative:0,minimal:0};
+
+function leading(){return mOrd.reduce((a,b)=>sc[a]>=sc[b]?a:b);}
+
+function applyTheme(m,instant){
+  const c=mColors[m];
+  const qc=document.getElementById('quiz-card');
+  if(qc){qc.style.transition=instant?'none':'background 0.6s ease';qc.style.background=c.bg;}
+  document.documentElement.style.setProperty('--c-acc',c.acc);
+  document.documentElement.style.setProperty('--c-bg',c.bg);
+  document.documentElement.style.setProperty('--c-text',c.text);
+}
+
+function startQuiz(){
+  cur=0;ans=[];sc={bold:0,soft:0,creative:0,minimal:0};
+  document.documentElement.style.setProperty('--c-acc','#1a1a1a');
+  const qc=document.getElementById('quiz-card');if(qc)qc.style.background='#f7f3ee';
+  goTo('s-quiz');renderQ();
+}
+
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function renderQ(){
+  const q=Qs[cur];
+  const prog=document.getElementById('prog');prog.innerHTML='';
+  Qs.forEach((_,i)=>{const d=document.createElement('div');d.className='ps'+(i<cur?' done':i===cur?' cur':'');prog.appendChild(d);});
+  document.getElementById('qnum').textContent=(cur+1)+' of '+Qs.length;
+  document.getElementById('qcat').innerHTML='<i class="ti '+q.icon+'" aria-hidden="true"></i> '+q.cat;
+  document.getElementById('qtext').textContent=q.text;
+  const con=document.getElementById('opts');con.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const mc=mColors[o.m];const isSel=ans[cur]===i;
+    const b=document.createElement('button');b.className='opt'+(isSel?' sel':'');
+    if(isSel){b.style.borderColor=mc.acc;b.style.background=mc.bg;}
+    b.innerHTML=`<div class="opt-glow" style="background:${mc.acc}"></div><div class="opt-check" style="background:${mc.acc}"><i class="ti ti-check" aria-hidden="true"></i></div><div class="opt-icon-wrap" style="background:${mc.bg}"><i class="ti ${o.ic}" style="color:${mc.acc};font-size:18px" aria-hidden="true"></i></div><div class="opt-l">${o.l}</div><div class="opt-s">${o.s}</div>`;
+    b.onclick=()=>pick(i,o,b);con.appendChild(b);
+  });
+  const nx=document.getElementById('btn-nx');
+  nx.classList.toggle('on',ans[cur]!==undefined);
+  document.getElementById('nx-label').textContent=cur===Qs.length-1?'See my results':'Continue';
+  document.getElementById('btn-bk').style.visibility=cur===0?'hidden':'visible';
+  updateHint();
+  if(ans[cur]!==undefined)applyTheme(leading(),true);
+  else{document.documentElement.style.setProperty('--c-acc','#1a1a1a');const qc=document.getElementById('quiz-card');if(qc)qc.style.background='#f7f3ee';}
+}
+
+function pick(i,o,btn){
+  const prev=ans[cur];
+  if(prev!==undefined){const ps=Qs[cur].opts[prev].sc;Object.keys(ps).forEach(k=>sc[k]-=ps[k]);}
+  ans[cur]=i;
+  const ns=o.sc;Object.keys(ns).forEach(k=>sc[k]+=ns[k]);
+  document.querySelectorAll('.opt').forEach(b=>{b.classList.remove('sel');b.style.borderColor='';b.style.background='';});
+  const mc=mColors[o.m];
+  btn.classList.add('sel');btn.style.borderColor=mc.acc;btn.style.background=mc.bg;
+  document.getElementById('btn-nx').classList.add('on');
+  applyTheme(leading());updateHint();
+}
+
+function updateHint(){
+  const hint=document.getElementById('hint-text');
+  const hrow=document.getElementById('mood-hint');
+  if(Object.values(sc).every(v=>v===0)){hint.textContent='Select an option to begin';hrow.style.color='var(--muted)';return;}
+  const l=leading();
+  hrow.style.color=mColors[l].acc;
+  hint.textContent=mLabels[l];
+}
+
+function next(){
+  if(ans[cur]===undefined)return;
+  if(cur<Qs.length-1){cur++;renderQ();}else showResult();
+}
+
+function prev(){
+  if(cur>0){if(ans[cur]!==undefined){const ps=Qs[cur].opts[ans[cur]].sc;Object.keys(ps).forEach(k=>sc[k]-=ps[k]);}cur--;renderQ();}
+}
+
+function showResult(){
+  const total=Object.values(sc).reduce((a,b)=>a+b,0)||1;
+  const w=mOrd.reduce((a,b)=>sc[a]>=sc[b]?a:b);
+  const m=MD[w];
+  document.getElementById('res-card').className='result-card '+m.theme;
+  document.getElementById('res-hero').innerHTML=`<div class="res-eyebrow">Your MOSA mood</div><div class="res-manifesto">"${m.manifesto}"</div><div class="res-name"><i class="ti ${m.icon}" style="font-size:34px;vertical-align:middle" aria-hidden="true"></i> ${m.name}</div><span class="res-badge"><i class="ti ${m.icon}" aria-hidden="true"></i> ${m.badge}</span><div style="margin-top:1rem"><div class="res-desc">${m.desc}</div></div>`;
+  const kg=document.getElementById('kit-grid');kg.innerHTML='';
+  m.kit.forEach(p=>{
+    const c=document.createElement('div');c.className='kcard';
+    c.innerHTML=`<div class="kcard-icon"><i class="ti ${p.ic}" style="color:${m.acc}" aria-hidden="true"></i></div><div class="kcard-cat">${p.cat}</div><div class="kcard-name">${p.name}</div>`;
+    kg.appendChild(c);
+  });
+  const bars=document.getElementById('bars');bars.innerHTML='';
+  mOrd.forEach(k=>{
+    const pct=Math.round(sc[k]/total*100);
+    const br=document.createElement('div');br.className='bar-row';
+    br.innerHTML=`<div class="bar-mood-chip"><i class="ti ${MD[k].icon}" aria-hidden="true"></i>${k.charAt(0).toUpperCase()+k.slice(1)}</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:${MD[k].fill}" data-pct="${pct}"></div></div><div class="bar-pct">${pct}%</div>`;
+    bars.appendChild(br);
+  });
+  setTimeout(()=>{document.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.getAttribute('data-pct')+'%');},100);
+  const sq=`"${m.manifesto}" — MOSA ${m.name}`;
+  document.getElementById('share-q').textContent=sq;
+  document.getElementById('btn-copy').setAttribute('data-share',sq);
+  goTo('s-result');
+}
+
+function copyShare(){
+  const txt=document.getElementById('btn-copy').getAttribute('data-share');
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.getElementById('btn-copy');
+    b.innerHTML='<i class="ti ti-check" aria-hidden="true"></i> Copied';
+    setTimeout(()=>{b.innerHTML='<i class="ti ti-copy" aria-hidden="true"></i> Copy';},2000);
+  });
+}
+
+function restart(){cur=0;ans=[];sc={bold:0,soft:0,creative:0,minimal:0};goTo('s-intro');}
+</script>
